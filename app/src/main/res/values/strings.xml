@@ -1,3 +1,38 @@
 <resources>
-    <string name="app_name">ThePizzaChallenge</string>
+    <string name="app_name">Pizza Challenge</string>
+    <string name="main_title">PIZZA CHALLENGE</string>
+    <string name="subtitle_game">The 2-Minute Chef Challenge</string>
+    <string name="btn_start_game">START GAME</string>
+    <string name="btn_my_profile">MY PROFILE</string>
+    <string name="btn_how_to_play">HOW TO PLAY</string>
+    <string name="btn_logout">LOGOUT</string>
+    <string name="cd_pizza_logo">Pizza Challenge Logo</string>
+    <string name="footer_text">Get Ready to Bake! • Pizza Challenge</string>
+    <string name="msg_coming_soon">Coming soon!</string>
+
+    <!-- Game Screen Strings -->
+    <string name="timer_initial">02:00</string>
+    <string name="your_score_label">YOUR SCORE</string>
+    <string name="score_initial">0</string>
+    <string name="score_tagline">Prepare your perfect pizza!</string>
+    <string name="your_order_title">Your Order:</string>
+    <string name="order_pepperoni">Pepperoni: 5</string>
+    <string name="order_mushrooms">Mushrooms: 3</string>
+    <string name="order_basil">Basil: 2</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_timer_icon">Timer Icon</string>
+    <string name="cd_star_icon">Star Icon</string>
+    <string name="cd_order_pizza">Example Order Pizza</string>
+    <string name="cd_pizza_dough">Pizza Dough on Wooden Board</string>
+
+    <!-- Ingredient Names -->
+    <string name="ing_tomato_sauce">Tomato Sauce</string>
+    <string name="ing_mozzarella">Mozzarella</string>
+    <string name="ing_pepperoni">Pepperoni</string>
+    <string name="ing_mushrooms">Mushrooms</string>
+    <string name="ing_basil">Basil</string>
+    <string name="ing_olives">Olives</string>
+    <string name="ing_tomatoes">Tomatoes</string>
+    <string name="qty_x5">x5</string>
 </resources>

@@ -30,7 +30,24 @@ public class MenuActivity extends AppCompatActivity {
 
         mAuth = FirebaseAuth.getInstance();
 
+        Button btnStartGame = findViewById(R.id.btnStartGame);
+        Button btnMyProfile = findViewById(R.id.btnMyProfile);
+        Button btnHowToPlay = findViewById(R.id.btnHowToPlay);
         Button btnLogout = findViewById(R.id.btnLogout);
+
+        btnStartGame.setOnClickListener(v -> {
+            Intent intent = new Intent(MenuActivity.this, GameActivity.class);
+            startActivity(intent);
+        });
+
+        btnMyProfile.setOnClickListener(v ->
+                Toast.makeText(MenuActivity.this, "My Profile - Coming Soon!", Toast.LENGTH_SHORT).show()
+        );
+
+        btnHowToPlay.setOnClickListener(v ->
+                Toast.makeText(MenuActivity.this, "How To Play - Coming Soon!", Toast.LENGTH_SHORT).show()
+        );
+
         btnLogout.setOnClickListener(v -> {
             mAuth.signOut();
             Toast.makeText(MenuActivity.this, "Logged out successfully", Toast.LENGTH_SHORT).show();

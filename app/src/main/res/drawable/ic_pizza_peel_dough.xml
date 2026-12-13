@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="260dp"
+    android:height="260dp"
+    android:viewportWidth="260"
+    android:viewportHeight="260">
+    <!-- Outer Wooden Board Edge -->
+    <path android:fillColor="#4E342E" android:pathData="M 130 130 M 10 130 A 120 120 0 1 0 250 130 A 120 120 0 1 0 10 130"/>
+    <!-- Wooden Grain Board Face -->
+    <path android:fillColor="#6D4C41" android:pathData="M 130 130 M 16 130 A 114 114 0 1 0 244 130 A 114 114 0 1 0 16 130"/>
+    <path android:fillColor="#8D6E63" android:pathData="M 130 130 M 22 130 A 108 108 0 1 0 238 130 A 108 108 0 1 0 22 130"/>
+    <!-- Flour Dust Accent Ring -->
+    <path android:fillColor="#40FFFFFF" android:pathData="M 130 130 M 26 130 A 104 104 0 1 0 234 130 A 104 104 0 1 0 26 130"/>
+    <!-- Raw Pizza Dough Base (Dough Rim) -->
+    <path android:fillColor="#D7CCC8" android:pathData="M 130 130 M 36 130 A 94 94 0 1 0 224 130 A 94 94 0 1 0 36 130"/>
+    <!-- Golden Raw Pizza Dough Center Face -->
+    <path android:fillColor="#FFE0B2" android:pathData="M 130 130 M 44 130 A 86 86 0 1 0 216 130 A 86 86 0 1 0 44 130"/>
+    <path android:fillColor="#FFF3E0" android:pathData="M 130 130 M 52 130 A 78 78 0 1 0 208 130 A 78 78 0 1 0 52 130"/>
+</vector>

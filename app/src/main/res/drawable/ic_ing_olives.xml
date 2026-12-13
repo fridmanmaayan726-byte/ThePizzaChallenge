@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Black Olive Rings -->
+    <path android:fillColor="#212121" android:pathData="M 18 20 M 10 20 A 8 8 0 1 0 26 20 A 8 8 0 1 0 10 20"/>
+    <path android:fillColor="#616161" android:pathData="M 18 20 M 14 20 A 4 4 0 1 0 22 20 A 4 4 0 1 0 14 20"/>
+    <path android:fillColor="#212121" android:pathData="M 30 28 M 22 28 A 8 8 0 1 0 38 28 A 8 8 0 1 0 22 28"/>
+    <path android:fillColor="#616161" android:pathData="M 30 28 M 26 28 A 4 4 0 1 0 34 28 A 4 4 0 1 0 26 28"/>
+</vector>

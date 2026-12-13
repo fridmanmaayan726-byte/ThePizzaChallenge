@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Fresh Green Basil Leaves -->
+    <path android:fillColor="#2E7D32" android:pathData="M24,24 Q10,14 24,8 Q38,14 24,24 Z"/>
+    <path android:fillColor="#388E3C" android:pathData="M24,24 Q10,34 16,40 Q28,40 24,24 Z"/>
+    <path android:fillColor="#4CAF50" android:pathData="M24,24 Q38,34 32,40 Q20,40 24,24 Z"/>
+    <!-- Leaf Veins -->
+    <path android:fillColor="#A5D6A7" android:pathData="M23.5,12h1v10h-1z"/>
+</vector>

@@ -1,0 +1,48 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Pizza Base Crust -->
+    <path
+        android:fillColor="#D7CCC8"
+        android:pathData="M15,25 Q50,5 85,25 L50,92 Z" />
+
+    <!-- Outer Golden Crust Top -->
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M12,25 Q50,3 88,25 Q50,15 12,25 Z" />
+
+    <!-- Melted Cheese Layer -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M18,28 Q50,18 82,28 L50,86 Z" />
+
+    <!-- Tomato Sauce Line -->
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M15,26 Q50,14 85,26 L82,29 Q50,19 18,29 Z" />
+
+    <!-- Pepperoni Slices -->
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M 40 40 M 32 40 A 8 8 0 1 0 48 40 A 8 8 0 1 0 32 40" />
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M 60 40 M 52 40 A 8 8 0 1 0 68 40 A 8 8 0 1 0 52 40" />
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M 50 62 M 42 62 A 7 7 0 1 0 58 62 A 7 7 0 1 0 42 62" />
+
+    <!-- Basil Leaves -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M48,32 Q52,26 56,32 Q52,38 48,32 Z" />
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M35,55 Q38,49 43,55 Q38,61 35,55 Z" />
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M58,52 Q62,46 66,52 Q62,58 58,52 Z" />
+</vector>

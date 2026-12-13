@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Top Half: Warm Brick Wall Background -->
+    <item android:height="215dp" android:gravity="top">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#B23B23"
+                android:centerColor="#962D18"
+                android:endColor="#7A2210"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- Shelf Line Divider -->
+    <item android:top="211dp" android:height="5dp" android:gravity="top">
+        <shape android:shape="rectangle">
+            <solid android:color="#4E342E" />
+        </shape>
+    </item>
+
+    <!-- Bottom Half: Warm Wooden Counter Surface -->
+    <item android:top="216dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#E09349"
+                android:centerColor="#C67A32"
+                android:endColor="#96521A"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

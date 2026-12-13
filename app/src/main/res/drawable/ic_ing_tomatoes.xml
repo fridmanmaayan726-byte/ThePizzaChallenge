@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Sliced Tomatoes -->
+    <path android:fillColor="#D32F2F" android:pathData="M 20 24 M 10 24 A 10 10 0 1 0 30 24 A 10 10 0 1 0 10 24"/>
+    <path android:fillColor="#FF8A80" android:pathData="M 20 24 M 14 24 A 6 6 0 1 0 26 24 A 6 6 0 1 0 14 24"/>
+    <path android:fillColor="#D32F2F" android:pathData="M 30 24 M 20 24 A 10 10 0 1 0 40 24 A 10 10 0 1 0 20 24"/>
+    <path android:fillColor="#FF8A80" android:pathData="M 30 24 M 24 24 A 6 6 0 1 0 36 24 A 6 6 0 1 0 24 24"/>
+</vector>

@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Blue Bowl -->
+    <path android:fillColor="#1E88E5" android:pathData="M8,24 Q24,44 40,24 Q36,20 24,20 Q12,20 8,24 Z"/>
+    <!-- Red Sauce -->
+    <path android:fillColor="#D32F2F" android:pathData="M10,22 Q24,18 38,22 Q34,28 24,28 Q14,28 10,22 Z"/>
+    <!-- Sauce Highlight -->
+    <path android:fillColor="#EF5350" android:pathData="M16,22 Q24,20 30,22 Q24,24 16,22 Z"/>
+</vector>

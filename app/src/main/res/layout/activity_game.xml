@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_game_screen"
+    tools:context=".GameActivity">
+
+    <!-- TOP BAR SECTION -->
+
+    <!-- 1. Timer Badge (Top Left) -->
+    <LinearLayout
+        android:id="@+id/layoutTimer"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_timer_badge"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="14dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/imgTimerIcon"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:contentDescription="@string/cd_timer_icon"
+            android:src="@drawable/ic_stopwatch" />
+
+        <TextView
+            android:id="@+id/tvTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="@string/timer_initial"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 2. Score Card (Top Right - Aligned with Timer) -->
+    <LinearLayout
+        android:id="@+id/layoutScore"
+        android:layout_width="145dp"
+        android:layout_height="44dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_score_card"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="6dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="3dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvScoreLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/your_score_label"
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:contentDescription="@string/cd_star_icon"
+                android:src="@drawable/ic_star" />
+
+            <TextView
+                android:id="@+id/tvScoreValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="@string/score_initial"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ORDER SECTION CARD (COMPACT & CENTERED) -->
+
+    <LinearLayout
+        android:id="@+id/cardOrder"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_order_card"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutTimer">
+
+        <!-- "Your Order:" Banner fully inside card -->
+        <TextView
+            android:id="@+id/tvOrderBanner"
+            android:layout_width="130dp"
+            android:layout_height="26dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/bg_order_banner"
+            android:gravity="center"
+            android:text="@string/your_order_title"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <!-- Order Content Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Pizza Sample Image -->
+            <ImageView
+                android:id="@+id/imgOrderPizza"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_marginStart="8dp"
+                android:contentDescription="@string/cd_order_pizza"
+                android:src="@drawable/ic_pizza_sample" />
+
+            <!-- Ingredients Details List -->
+            <LinearLayout
+                android:id="@+id/layoutOrderDetails"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/order_pepperoni"
+                    android:textColor="@color/pizza_brown_dark"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/order_mushrooms"
+                    android:textColor="@color/pizza_brown_dark"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/order_basil"
+                    android:textColor="@color/pizza_brown_dark"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- CENTER SECTION: MAIN PIZZA DOUGH ON WOODEN BOARD -->
+
+    <FrameLayout
+        android:id="@+id/layoutPizzaArea"
+        android:layout_width="260dp"
+        android:layout_height="260dp"
+        app:layout_constraintBottom_toTopOf="@id/scrollIngredients"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardOrder">
+
+        <ImageView
+            android:id="@+id/imgPizzaDoughBoard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/cd_pizza_dough"
+            android:src="@drawable/ic_pizza_peel_dough" />
+
+        <!-- Container for Visual Toppings Placed on Dough -->
+        <FrameLayout
+            android:id="@+id/layoutToppings"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:layout_gravity="center" />
+    </FrameLayout>
+
+    <!-- BOTTOM SECTION: 7 INGREDIENT BUTTONS PANEL -->
+
+    <HorizontalScrollView
+        android:id="@+id/scrollIngredients"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:clipToPadding="false"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- 1. Tomato Sauce -->
+            <LinearLayout
+                android:id="@+id/btnSauce"
+                android:layout_width="76dp"
+                android:layout_height="105dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_ingredient_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="24dp"
+                    android:background="@drawable/bg_ingredient_header"
+                    android:gravity="center"
+                    android:maxLines="2"
+                    android:text="@string/ing_tomato_sauce"
+                    android:textColor="@color/white"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="6dp"
+                    android:contentDescription="@string/ing_tomato_sauce"
+                    android:src="@drawable/ic_ing_sauce" />
+
+                <TextView
+                    android:id="@+id/tvQtySauce"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_qty_badge"
+                    android:paddingStart="8dp"
+                    android:paddingTop="1dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="1dp"
+                    android:text="@string/qty_x5"
+                    android:textColor="@color/pizza_brown_dark"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 2. Mozzarella -->
+            <LinearLayout
+                android:id="@+id/btnMozzarella"
+                android:layout_width="76dp"
+                android:layout_height="105dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_ingredient_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="24dp"
+                    android:background="@drawable/bg_ingredient_header"
+                    android:gravity="center"
+                    android:text="@string/ing_mozzarella"
+                    android:textColor="@color/white"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="6dp"
+                    android:contentDescription="@string/ing_mozzarella"
+                    android:src="@drawable/ic_ing_cheese" />
+
+                <TextView
+                    android:id="@+id/tvQtyMozzarella"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_qty_badge"
+                    android:paddingStart="8dp"
+                    android:paddingTop="1dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="1dp"
+                    android:text="@string/qty_x5"
+                    android:textColor="@color/pizza_brown_dark"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 3. Pepperoni -->
+            <LinearLayout
+                android:id="@+id/btnPepperoni"
+                android:layout_width="76dp"
+                android:layout_height="105dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_ingredient_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="24dp"
+                    android:background="@drawable/bg_ingredient_header"
+                    android:gravity="center"
+                    android:text="@string/ing_pepperoni"
+                    android:textColor="@color/white"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="6dp"
+                    android:contentDescription="@string/ing_pepperoni"
+                    android:src="@drawable/ic_ing_pepperoni" />
+
+                <TextView
+                    android:id="@+id/tvQtyPepperoni"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_qty_badge"
+                    android:paddingStart="8dp"
+                    android:paddingTop="1dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="1dp"
+                    android:text="@string/qty_x5"
+                    android:textColor="@color/pizza_brown_dark"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 4. Mushrooms -->
+            <LinearLayout
+                android:id="@+id/btnMushrooms"
+                android:layout_width="76dp"
+                android:layout_height="105dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_ingredient_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="24dp"
+                    android:background="@drawable/bg_ingredient_header"
+                    android:gravity="center"
+                    android:text="@string/ing_mushrooms"
+                    android:textColor="@color/white"
+                    android:textSize="9.5sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="6dp"
+                    android:contentDescription="@string/ing_mushrooms"
+                    android:src="@drawable/ic_ing_mushroom" />
+
+                <TextView
+                    android:id="@+id/tvQtyMushrooms"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_qty_badge"
+                    android:paddingStart="8dp"
+                    android:paddingTop="1dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="1dp"
+                    android:text="@string/qty_x5"
+                    android:textColor="@color/pizza_brown_dark"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 5. Basil -->
+            <LinearLayout
+                android:id="@+id/btnBasil"
+                android:layout_width="76dp"
+                android:layout_height="105dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_ingredient_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="24dp"
+                    android:background="@drawable/bg_ingredient_header"
+                    android:gravity="center"
+                    android:text="@string/ing_basil"
+                    android:textColor="@color/white"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="6dp"
+                    android:contentDescription="@string/ing_basil"
+                    android:src="@drawable/ic_ing_basil" />
+
+                <TextView
+                    android:id="@+id/tvQtyBasil"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_qty_badge"
+                    android:paddingStart="8dp"
+                    android:paddingTop="1dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="1dp"
+                    android:text="@string/qty_x5"
+                    android:textColor="@color/pizza_brown_dark"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 6. Olives -->
+            <LinearLayout
+                android:id="@+id/btnOlives"
+                android:layout_width="76dp"
+                android:layout_height="105dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_ingredient_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="24dp"
+                    android:background="@drawable/bg_ingredient_header"
+                    android:gravity="center"
+                    android:text="@string/ing_olives"
+                    android:textColor="@color/white"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="6dp"
+                    android:contentDescription="@string/ing_olives"
+                    android:src="@drawable/ic_ing_olives" />
+
+                <TextView
+                    android:id="@+id/tvQtyOlives"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_qty_badge"
+                    android:paddingStart="8dp"
+                    android:paddingTop="1dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="1dp"
+                    android:text="@string/qty_x5"
+                    android:textColor="@color/pizza_brown_dark"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 7. Tomatoes -->
+            <LinearLayout
+                android:id="@+id/btnTomatoes"
+                android:layout_width="76dp"
+                android:layout_height="105dp"
+                android:background="@drawable/bg_ingredient_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="24dp"
+                    android:background="@drawable/bg_ingredient_header"
+                    android:gravity="center"
+                    android:text="@string/ing_tomatoes"
+                    android:textColor="@color/white"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="6dp"
+                    android:contentDescription="@string/ing_tomatoes"
+                    android:src="@drawable/ic_ing_tomatoes" />
+
+                <TextView
+                    android:id="@+id/tvQtyTomatoes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_qty_badge"
+                    android:paddingStart="8dp"
+                    android:paddingTop="1dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="1dp"
+                    android:text="@string/qty_x5"
+                    android:textColor="@color/pizza_brown_dark"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

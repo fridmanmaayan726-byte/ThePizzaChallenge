@@ -2,4 +2,24 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Pizza Restaurant Theme Palette -->
+    <color name="pizza_cream_bg">#FFF8E7</color>
+    <color name="pizza_cream_card">#FFF3E0</color>
+    <color name="pizza_cream_accent">#FFE0B2</color>
+
+    <color name="pizza_red_primary">#D32F2F</color>
+    <color name="pizza_red_dark">#B71C1C</color>
+    <color name="pizza_red_light">#EF5350</color>
+
+    <color name="pizza_orange_primary">#E65100</color>
+    <color name="pizza_orange_accent">#F57C00</color>
+    <color name="pizza_orange_bright">#FF9800</color>
+
+    <color name="pizza_brown_dark">#3E2723</color>
+    <color name="pizza_brown_medium">#5D4037</color>
+    <color name="pizza_brown_light">#8D6E63</color>
+
+    <color name="pizza_green">#2E7D32</color>
+    <color name="pizza_gold">#FFB300</color>
 </resources>
