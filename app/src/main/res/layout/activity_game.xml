@@ -152,6 +152,7 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/tvOrderItem1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/order_pepperoni"
@@ -160,6 +161,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvOrderItem2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
@@ -169,6 +171,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvOrderItem3"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
@@ -186,9 +189,9 @@
 
     <FrameLayout
         android:id="@+id/layoutPizzaArea"
-        android:layout_width="260dp"
-        android:layout_height="260dp"
-        app:layout_constraintBottom_toTopOf="@id/scrollIngredients"
+        android:layout_width="235dp"
+        android:layout_height="235dp"
+        app:layout_constraintBottom_toTopOf="@id/btnSubmitPizza"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/cardOrder">
@@ -203,10 +206,27 @@
         <!-- Container for Visual Toppings Placed on Dough -->
         <FrameLayout
             android:id="@+id/layoutToppings"
-            android:layout_width="160dp"
-            android:layout_height="160dp"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
             android:layout_gravity="center" />
     </FrameLayout>
+
+    <!-- SUBMIT PIZZA BUTTON -->
+    <Button
+        android:id="@+id/btnSubmitPizza"
+        android:layout_width="170dp"
+        android:layout_height="44dp"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/bg_button_start"
+        android:text="SUBMIT PIZZA"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:backgroundTint="@null"
+        app:layout_constraintBottom_toTopOf="@id/scrollIngredients"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutPizzaArea" />
 
     <!-- BOTTOM SECTION: 7 INGREDIENT BUTTONS PANEL -->
 

@@ -1,6 +1,8 @@
 package com.example.thepizzachallenge;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -15,12 +17,31 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
 import java.util.Random;
 
 public class GameActivity extends AppCompatActivity {
 
     // Toppings Container on Pizza Dough
     private FrameLayout layoutToppings;
+
+    // Generated Order Views & Variables
+    private TextView tvOrderItem1;
+    private TextView tvOrderItem2;
+    private TextView tvOrderItem3;
+    private final String[] orderIngredients = new String[3];
+    private final int[] orderQuantities = new int[3];
+
+    // Timer & Score Views & Logic
+    private TextView tvTimer;
+    private TextView tvScoreValue;
+    private CountDownTimer countDownTimer;
+    private static final long GAME_DURATION_MS = 30 * 1000; // 30 Seconds
+    private boolean isGameOver = false;
 
     // Remaining Quantities for the 7 Ingredients (Each starts at 5)
     private int sauceQty = 5;
@@ -57,6 +78,12 @@ public class GameActivity extends AppCompatActivity {
 
         // Initialize UI Views
         layoutToppings = findViewById(R.id.layoutToppings);
+        tvTimer = findViewById(R.id.tvTimer);
+        tvScoreValue = findViewById(R.id.tvScoreValue);
+
+        tvOrderItem1 = findViewById(R.id.tvOrderItem1);
+        tvOrderItem2 = findViewById(R.id.tvOrderItem2);
+        tvOrderItem3 = findViewById(R.id.tvOrderItem3);
 
         tvQtySauce = findViewById(R.id.tvQtySauce);
         tvQtyMozzarella = findViewById(R.id.tvQtyMozzarella);
@@ -82,10 +109,37 @@ public class GameActivity extends AppCompatActivity {
         btnBasil.setOnClickListener(v -> useBasil());
         btnOlives.setOnClickListener(v -> useOlives());
         btnTomatoes.setOnClickListener(v -> useTomatoes());
+
+        // Generate a new random order
+        generateRandomOrder();
+
+        // Start 30-second countdown timer
+        startTimer();
+    }
+
+    // Helper method to generate a random order with 3 distinct ingredients and quantities between 1 and 5
+    private void generateRandomOrder() {
+        String[] allIngredients = {
+            "Tomato Sauce", "Mozzarella", "Pepperoni",
+            "Mushrooms", "Basil", "Olives", "Tomatoes"
+        };
+
+        List<String> ingredientList = new ArrayList<>(Arrays.asList(allIngredients));
+        Collections.shuffle(ingredientList, random);
+
+        for (int i = 0; i < 3; i++) {
+            orderIngredients[i] = ingredientList.get(i);
+            orderQuantities[i] = random.nextInt(5) + 1;
+        }
+
+        tvOrderItem1.setText(orderIngredients[0] + ": " + orderQuantities[0]);
+        tvOrderItem2.setText(orderIngredients[1] + ": " + orderQuantities[1]);
+        tvOrderItem3.setText(orderIngredients[2] + ": " + orderQuantities[2]);
     }
 
     // 1. Tomato Sauce
     private void useSauce() {
+        if (isGameOver) return;
         if (sauceQty > 0) {
             sauceQty--;
             tvQtySauce.setText("x" + sauceQty);
@@ -97,6 +151,7 @@ public class GameActivity extends AppCompatActivity {
 
     // 2. Mozzarella
     private void useMozzarella() {
+        if (isGameOver) return;
         if (mozzarellaQty > 0) {
             mozzarellaQty--;
             tvQtyMozzarella.setText("x" + mozzarellaQty);
@@ -108,6 +163,7 @@ public class GameActivity extends AppCompatActivity {
 
     // 3. Pepperoni
     private void usePepperoni() {
+        if (isGameOver) return;
         if (pepperoniQty > 0) {
             pepperoniQty--;
             tvQtyPepperoni.setText("x" + pepperoniQty);
@@ -119,6 +175,7 @@ public class GameActivity extends AppCompatActivity {
 
     // 4. Mushrooms
     private void useMushrooms() {
+        if (isGameOver) return;
         if (mushroomsQty > 0) {
             mushroomsQty--;
             tvQtyMushrooms.setText("x" + mushroomsQty);
@@ -130,6 +187,7 @@ public class GameActivity extends AppCompatActivity {
 
     // 5. Basil
     private void useBasil() {
+        if (isGameOver) return;
         if (basilQty > 0) {
             basilQty--;
             tvQtyBasil.setText("x" + basilQty);
@@ -141,6 +199,7 @@ public class GameActivity extends AppCompatActivity {
 
     // 6. Olives
     private void useOlives() {
+        if (isGameOver) return;
         if (olivesQty > 0) {
             olivesQty--;
             tvQtyOlives.setText("x" + olivesQty);
@@ -152,6 +211,7 @@ public class GameActivity extends AppCompatActivity {
 
     // 7. Tomatoes
     private void useTomatoes() {
+        if (isGameOver) return;
         if (tomatoesQty > 0) {
             tomatoesQty--;
             tvQtyTomatoes.setText("x" + tomatoesQty);
@@ -206,6 +266,7 @@ public class GameActivity extends AppCompatActivity {
 
     // Method to remove a tapped ingredient from the pizza and restore quantity
     private void removeIngredientFromPizza(View toppingView) {
+        if (isGameOver) return;
         String ingredientName = (String) toppingView.getTag();
         if (ingredientName == null) return;
 
@@ -256,5 +317,86 @@ public class GameActivity extends AppCompatActivity {
     private int dpToPx(int dp) {
         float density = getResources().getDisplayMetrics().density;
         return Math.round(dp * density);
+    }
+
+    // Calculate final score when game ends based on target order vs actual placed ingredients
+    private int calculateScore() {
+        String[] allIngredients = {
+            "Tomato Sauce", "Mozzarella", "Pepperoni",
+            "Mushrooms", "Basil", "Olives", "Tomatoes"
+        };
+
+        int totalPenalty = 0;
+
+        for (String ingredient : allIngredients) {
+            int targetQty = 0;
+            for (int i = 0; i < 3; i++) {
+                if (ingredient.equals(orderIngredients[i])) {
+                    targetQty = orderQuantities[i];
+                    break;
+                }
+            }
+
+            int actualQty = countPlacedIngredient(ingredient);
+            int difference = Math.abs(actualQty - targetQty);
+            totalPenalty += difference * 10;
+        }
+
+        int finalScore = 100 - totalPenalty;
+        return Math.max(0, finalScore);
+    }
+
+    // Helper method to count how many instances of an ingredient are currently on the pizza
+    private int countPlacedIngredient(String ingredientName) {
+        int count = 0;
+        int childCount = layoutToppings.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View child = layoutToppings.getChildAt(i);
+            if (ingredientName.equals(child.getTag())) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // Start 30-second countdown timer
+    private void startTimer() {
+        isGameOver = false;
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+        }
+
+        countDownTimer = new CountDownTimer(GAME_DURATION_MS, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                long totalSeconds = (millisUntilFinished + 500) / 1000;
+                long minutes = totalSeconds / 60;
+                long seconds = totalSeconds % 60;
+                tvTimer.setText(String.format(Locale.getDefault(), "%02d:%02d", minutes, seconds));
+            }
+
+            @Override
+            public void onFinish() {
+                if (isGameOver) return;
+                isGameOver = true;
+                tvTimer.setText(R.string.timer_finished);
+
+                int score = calculateScore();
+                tvScoreValue.setText(String.valueOf(score));
+
+                Intent intent = new Intent(GameActivity.this, ResultsActivity.class);
+                intent.putExtra("SCORE", score);
+                startActivity(intent);
+                finish();
+            }
+        }.start();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+        }
     }
 }
